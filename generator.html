@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d1c19" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1c19'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23d4bf9d' font-family='Georgia,serif' font-size='28'>E%26H</text></svg>" />
+  <title>Generator Link &amp; Pesan Tamu — Ebbar &amp; Hida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #1d1c19;
+      --bg-bronze: #87683a;
+      --bg-sand: #e1d6c7;
+      --bg-ivory: #f5f3ee;
+      --text-dark: #1d1c19;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-script: "Great Vibes", cursive;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: #2c2c2c;
+      color: var(--text-dark);
+      font-family: var(--font-serif);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-ivory);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-script {
+      margin: 0;
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      color: #d4bf9d;
+      line-height: 1.1;
+      word-spacing: 0.08em;
+    }
+    .topbar h1 {
+      margin: 2px 0 0;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 191, 157, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .btn-back:hover {
+      background: var(--bg-bronze);
+      border-color: var(--bg-bronze);
+    }
+    .content {
+      padding: 26px 28px;
+      display: grid;
+      gap: 24px;
+    }
+    .notice-banner {
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--bg-sand);
+      border-left: 4px solid var(--bg-bronze);
+      font-size: 0.88rem;
+      color: #2f2a22;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .grid-two { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #e7e1d7;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #c9c2b6;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .field small {
+      font-size: 0.76rem;
+      color: #6b6356;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-bronze {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg-bronze);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-outline {
+      padding: 9px 14px;
+      border: 1px solid #c8c0b2;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .output-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8f6f2;
+      border: 1px solid #e4ded3;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .qr-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .qr-preview-box canvas {
+      border: 1px solid #e6dfd3;
+      border-radius: 10px;
+      padding: 8px;
+      background: #ffffff;
+    }
+    .guest-table-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guest-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #faf9f6;
+      border: 1px solid #eae4d9;
+    }
+    .guest-row-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .guest-row-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #6b6356;
+    }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      font-size: 0.84rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <p class="topbar-script" id="gen-couple-title">Ebbar &amp; Hida</p>
+        <h1>Generator Link Undangan &amp; Pesan Tamu</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="admin.html" class="btn-back">Admin Undangan</a>
+        <a href="index.html" class="btn-back">&larr; Lihat Undangan</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="notice-banner">
+        <strong>Info Penyimpanan:</strong> Link parameter <code>?kpd=...&amp;pesan=...</code>
+        langsung berfungsi di GitHub Pages. Untuk menyimpan daftar tamu kode pendek
+        (<code>?id=...</code>) ke database <strong>Supabase</strong> secara aman, gunakan
+        <a href="admin.html" style="color: #6f542d; font-weight: 700;">Halaman Admin &rarr; Kelola Tamu &amp; Link Web</a>.
+      </div>
+
+      <div class="grid-two">
+        <section class="panel">
+          <h2>1. Buat Link &amp; Pesan Tamu</h2>
+          <form id="guest-gen-form">
+            <div class="field">
+              <label for="gen-name">Nama Tamu (<code>?kpd=</code>)</label>
+              <input
+                id="gen-name"
+                type="text"
+                placeholder="Contoh: Bapak Budi"
+                value="Bapak Budi"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="gen-mode">Mode Link</label>
+              <select id="gen-mode">
+                <option value="query">
+                  Parameter URL Langsung (?kpd=...&amp;pesan=...) — Rekomendasi Static/GitHub
+                </option>
+                <option value="code">
+                  Kode Tamu Pendek (?id=kode-tamu) — Siap Database
+                </option>
+              </select>
+            </div>
+
+            <div class="field" id="gen-code-wrap" hidden>
+              <label for="gen-code">Kode Link Tamu (Slug)</label>
+              <input id="gen-code" type="text" placeholder="bapak-budi" />
+              <small>Huruf kecil &amp; tanda hubung. Cocok untuk lookup database.</small>
+            </div>
+
+            <div class="field">
+              <label for="gen-web-message">Pesan Khusus di Web (Opsional)</label>
+              <textarea
+                id="gen-web-message"
+                rows="2"
+                placeholder="Contoh: Kehadiran Bapak Budi bersama keluarga sangat kami nantikan."
+              ></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-bronze">
+                Simpan ke Daftar &amp; Perbarui
+              </button>
+              <button type="button" id="copy-link-btn" class="btn-primary">
+                Salin Link Undangan
+              </button>
+              <a
+                id="preview-link-btn"
+                href="index.html?kpd=Bapak%20Budi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                Buka Undangan
+              </a>
+            </div>
+          </form>
+
+          <div style="margin-top: 16px;">
+            <p style="margin: 0 0 6px; font-size: 0.82rem; font-weight: 700;">
+              Link Undangan Dihasilkan:
+            </p>
+            <div id="generated-url-box" class="output-box"></div>
+          </div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="wa-template">Teks Pengantar WhatsApp</label>
+            <textarea id="wa-template" rows="6"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="copy-wa-btn" class="btn-primary">
+              Salin Pesan WhatsApp
+            </button>
+            <a
+              id="send-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              Kirim via WhatsApp
+            </a>
+          </div>
+        </section>
+
+        <section class="panel qr-preview-box">
+          <h2 style="margin-bottom: 4px;">QR Code Undangan Tamu</h2>
+          <canvas id="gen-qr-canvas" aria-label="QR Code Link Tamu"></canvas>
+          <p id="gen-qr-label" style="margin: 0; font-size: 0.86rem; font-weight: 600;">
+            Bapak Budi
+          </p>
+          <button type="button" id="gen-download-qr" class="btn-outline">
+            Download QR PNG
+          </button>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>2. Daftar Tamu Tersimpan (Lokal)</h2>
+        <div id="saved-guests-list" class="guest-table-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="gen-toast" class="toast" hidden></div>
+
+  <script type="module" src="js/generator.js"></script>
+</body>
+</html>

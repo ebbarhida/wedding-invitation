@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d1c19" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1c19'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23d4bf9d' font-family='Georgia,serif' font-size='28'>E%26H</text></svg>" />
+  <title>The Wedding Of Ebbar &amp; Hida</title>
+  <meta
+    name="description"
+    content="Undangan Pernikahan Digital — Ebbar &amp; Hida. Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu."
+  />
+  <meta property="og:title" content="The Wedding Of Ebbar &amp; Hida" />
+  <meta
+    property="og:description"
+    content="Buka undangan pernikahan digital kami untuk melihat detail acara, lokasi, dan mengirimkan doa restu."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tangerine:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+  <div class="page-backdrop">
+    <div class="invitation-shell" id="invitation-shell">
+
+      <!-- =========================================================
+           0. LAYAR SAMPUL (COVER SCREEN)
+           ========================================================= -->
+      <section
+        id="cover-screen"
+        class="cover-screen"
+        aria-label="Sampul Undangan Pernikahan"
+      >
+        <div class="cover-bg">
+          <img
+            id="cover-photo"
+            src="assets/images/hero-cover.png"
+            alt="Foto Sampul Mempelai"
+            fetchpriority="high"
+          />
+          <div class="cover-scrim"></div>
+        </div>
+
+        <div class="cover-content">
+          <p class="cover-eyebrow">The Wedding Of</p>
+
+          <div class="cover-bottom">
+            <h1 class="cover-title script-font" id="cover-couple-title">
+              Ebbar &amp; Hida
+            </h1>
+            <div class="cover-divider" aria-hidden="true"></div>
+
+            <div class="cover-recipient">
+              <p class="recipient-label">Kepada Yth.</p>
+              <p class="recipient-name script-font" id="cover-guest-name">
+                Tamu Undangan
+              </p>
+              <p
+                class="recipient-web-message"
+                id="cover-custom-message"
+                hidden
+              ></p>
+            </div>
+
+            <button
+              type="button"
+              id="open-invitation-btn"
+              class="btn-open-invitation"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Buka Undangan</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           KONTEN UTAMA UNDANGAN
+           ========================================================= -->
+      <main id="invitation-main" class="invitation-main" aria-hidden="true">
+
+        <!-- 1. HERO & COUNTDOWN -->
+        <section id="home" class="section-hero">
+          <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true"></div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+
+          <div class="hero-inner reveal">
+            <p class="hero-eyebrow">THE WEDDING OF</p>
+            <h2 class="hero-title script-font" id="hero-couple-title">
+              Ebbar &amp; Hida
+            </h2>
+            <p class="hero-date" id="hero-date-label">Minggu, 14 Februari 2027</p>
+
+            <div
+              class="countdown-grid"
+              id="countdown-grid"
+              aria-label="Hitung mundur menuju hari pernikahan"
+            >
+              <div class="countdown-box">
+                <span class="countdown-value" id="cd-days">00</span>
+                <span class="countdown-label">DAY</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-value" id="cd-hours">00</span>
+                <span class="countdown-label">HOUR</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-value" id="cd-minutes">00</span>
+                <span class="countdown-label">MINUTE</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-value" id="cd-seconds">00</span>
+                <span class="countdown-label">SECOND</span>
+              </div>
+            </div>
+            <p class="countdown-status" id="countdown-status" hidden></p>
+          </div>
+        </section>
+
+        <!-- 2. SALAM PEMBUKA (WARM BRONZE BAND) -->
+        <section class="section-salam" aria-label="Salam Pembuka">
+          <div class="section-inner reveal">
+            <p class="arabic-salam" dir="rtl" lang="ar" id="arabic-salam">
+              السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+            </p>
+            <p class="salam-text" id="opening-text"></p>
+            <div class="personal-note-card" id="main-custom-message-box" hidden>
+              <span class="personal-note-tag" id="main-guest-greeting"></span>
+              <p class="personal-note-body" id="main-custom-message"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PROFIL MEMPELAI (DARK EDITORIAL) -->
+        <section id="mempelai" class="section-couple">
+          <!-- Groom -->
+          <article class="couple-profile couple-profile--groom reveal">
+            <div class="portrait-stage portrait-stage--left">
+              <span class="vertical-role script-font" id="groom-role-label">
+                The Groom
+              </span>
+              <div class="portrait-frame">
+                <div class="portrait-offset-bg" aria-hidden="true"></div>
+                <img
+                  id="groom-photo"
+                  src="assets/images/groom-portrait.jpg"
+                  alt="Foto Mempelai Pria"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="couple-info">
+              <h3 class="couple-nickname script-font" id="groom-nickname">Ebbar</h3>
+              <p class="couple-fullname" id="groom-fullname"></p>
+              <p class="dashed-divider" aria-hidden="true">------------</p>
+              <p class="couple-parents" id="groom-parents"></p>
+              <p class="couple-address" id="groom-address"></p>
+              <a
+                id="groom-ig-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-instagram"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span id="groom-ig-handle">instagram</span>
+              </a>
+            </div>
+          </article>
+
+          <div class="couple-ampersand script-font" aria-hidden="true">&amp;</div>
+
+          <!-- Bride -->
+          <article class="couple-profile couple-profile--bride reveal">
+            <div class="portrait-stage portrait-stage--right">
+              <div class="portrait-frame portrait-frame--right">
+                <div class="portrait-offset-bg" aria-hidden="true"></div>
+                <img
+                  id="bride-photo"
+                  src="assets/images/bride-portrait.jpg"
+                  alt="Foto Mempelai Wanita"
+                  loading="lazy"
+                />
+              </div>
+              <span
+                class="vertical-role vertical-role--right script-font"
+                id="bride-role-label"
+              >
+                The Bride
+              </span>
+            </div>
+
+            <div class="couple-info couple-info--right">
+              <h3 class="couple-nickname script-font" id="bride-nickname">
+                Hida
+              </h3>
+              <p class="couple-fullname" id="bride-fullname"></p>
+              <p class="dashed-divider" aria-hidden="true">------------</p>
+              <p class="couple-parents" id="bride-parents"></p>
+              <p class="couple-address" id="bride-address"></p>
+              <a
+                id="bride-ig-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-instagram"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span id="bride-ig-handle">instagram</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. SAVE THE DATE & AR-RUM AYAT 21 -->
+        <section id="save-date" class="section-save-date">
+          <div class="section-inner reveal">
+            <div class="save-date-heading">
+              <span class="save-word-top" id="quote-heading-top">Save</span>
+              <span class="save-word-bottom script-font" id="quote-heading-bottom">
+                The Date
+              </span>
+            </div>
+
+            <p class="verse-arabic" dir="rtl" lang="ar" id="verse-arabic"></p>
+            <p class="verse-translation" id="verse-translation"></p>
+            <p class="verse-source" id="verse-source"></p>
+
+            <div class="overlap-photos reveal">
+              <div class="overlap-photo-back">
+                <img
+                  id="save-photo-back"
+                  src="assets/images/couple-outdoor.jpg"
+                  alt="Momen Pasangan"
+                  loading="lazy"
+                />
+              </div>
+              <div class="overlap-photo-front">
+                <img
+                  id="save-photo-front"
+                  src="assets/images/hero-cover.png"
+                  alt="Potret Pasangan"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. DETAIL ACARA & MAPS -->
+        <section id="acara" class="section-events">
+          <div class="section-inner">
+            <div id="events-list" class="events-list"></div>
+
+            <p class="events-closing-note reveal" id="events-closing-note"></p>
+
+            <div class="map-card reveal">
+              <div class="map-frame-wrap">
+                <iframe
+                  id="event-map-iframe"
+                  title="Peta Lokasi Acara Pernikahan"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="map-footer-bar">
+                <p class="map-venue-label" id="map-venue-label"></p>
+                <a
+                  id="map-direct-link"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-map-direct"
+                >
+                  Buka Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. OUR STORY (SAND CREAM) -->
+        <section id="story" class="section-story">
+          <div class="section-inner">
+            <header class="story-header reveal">
+              <p class="story-title-main">Sebuah Kisah</p>
+              <h2 class="story-title-script script-font">Our Story</h2>
+            </header>
+
+            <div id="story-cards" class="story-cards"></div>
+          </div>
+        </section>
+
+        <!-- 7. SUSUNAN ACARA / RUNDOWN (SAND CREAM) -->
+        <section id="rundown" class="section-rundown">
+          <div class="section-inner">
+            <h2 class="rundown-heading reveal">Susunan Acara</h2>
+            <div id="rundown-timeline" class="timeline-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 8. TITIP HADIAH (WARM BRONZE) -->
+        <section id="hadiah" class="section-gifts">
+          <div class="section-inner">
+            <header class="gifts-header reveal">
+              <h2 class="gifts-title script-font">Titip Hadiah</h2>
+              <p class="gifts-intro" id="gifts-intro"></p>
+              <p class="gifts-toggle-note" id="gifts-toggle-note"></p>
+              <button
+                type="button"
+                id="toggle-accounts-btn"
+                class="btn-toggle-accounts"
+                aria-expanded="true"
+                aria-controls="accounts-container"
+              >
+                Sembunyikan Daftar Rekening
+              </button>
+            </header>
+
+            <div id="accounts-container" class="accounts-container">
+              <div id="bank-cards-list" class="bank-cards-list"></div>
+            </div>
+
+            <div class="physical-gift-box reveal">
+              <div class="gift-icon-wrap" aria-hidden="true">
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+              </div>
+              <p class="physical-gift-prompt">
+                Klik tombol di bawah untuk informasi titip kado fisik ke acara:
+              </p>
+              <button
+                type="button"
+                id="open-physical-gift-btn"
+                class="btn-physical-gift"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                </svg>
+                <span>Pilih Kado Fisik</span>
+              </button>
+            </div>
+
+            <p class="gifts-protocol-notice reveal" id="gifts-protocol-notice"></p>
+          </div>
+        </section>
+
+        <!-- 9. RSVP & UCAPAN / DOA (STONE GRAY) -->
+        <section id="ucapan" class="section-rsvp">
+          <div class="section-inner">
+            <h2 class="rsvp-heading script-font reveal" id="rsvp-heading">
+              Kehadiran
+            </h2>
+
+            <form id="rsvp-form" class="rsvp-form reveal" novalidate>
+              <div class="form-group">
+                <label for="rsvp-name">Nama</label>
+                <input
+                  id="rsvp-name"
+                  name="name"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Nama lengkap Anda"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-message">Ucapan &amp; Doa</label>
+                <textarea
+                  id="rsvp-message"
+                  name="message"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Tuliskan ucapan dan doa terbaik untuk kedua mempelai..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-group">
+                  <label for="rsvp-attendance">Kehadiran</label>
+                  <select id="rsvp-attendance" name="attendance" required>
+                    <option value="">Pilih Kehadiran</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Masih Ragu">Masih Ragu</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="guests-count-group">
+                  <label for="rsvp-guests">Jumlah Tamu</label>
+                  <select id="rsvp-guests" name="guestsCount">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                    <option value="4">4 Orang</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="rsvp-custom-fields"></div>
+
+              <p class="form-feedback" id="rsvp-form-feedback" role="alert" hidden></p>
+
+              <button type="submit" id="rsvp-submit-btn" class="btn-submit-rsvp">
+                Kirim Ucapan
+              </button>
+            </form>
+
+            <!-- Guestbook Container -->
+            <div class="guestbook-card reveal">
+              <div class="guestbook-stats">
+                <div class="stat-line">
+                  <span class="stat-dot stat-dot--blue" aria-hidden="true"></span>
+                  <span><strong id="stat-total-wishes">0</strong> Total Ucapan</span>
+                </div>
+                <div class="stat-line">
+                  <span class="stat-dot stat-dot--green" aria-hidden="true"></span>
+                  <span>
+                    <strong id="stat-total-attending">0</strong> Orang Menyatakan Hadir
+                  </span>
+                </div>
+              </div>
+
+              <div class="guestbook-filters" role="tablist" aria-label="Filter ucapan">
+                <button type="button" class="filter-chip is-active" data-filter="all">
+                  Semua
+                </button>
+                <button type="button" class="filter-chip" data-filter="Hadir">
+                  Hadir
+                </button>
+                <button type="button" class="filter-chip" data-filter="Masih Ragu">
+                  Ragu
+                </button>
+              </div>
+
+              <div
+                id="wishes-list"
+                class="wishes-list"
+                aria-live="polite"
+                aria-label="Daftar ucapan tamu"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. OUR GALLERY & VIDEO (WHITE) -->
+        <section id="galeri" class="section-gallery">
+          <div class="section-inner">
+            <h2 class="gallery-heading script-font reveal">Our Gallery</h2>
+
+            <div class="video-card reveal" id="video-card">
+              <div class="video-aspect" id="video-embed-container"></div>
+              <p class="video-caption" id="video-caption"></p>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid reveal"></div>
+          </div>
+        </section>
+
+        <!-- 11. CLOSING & FOOTER -->
+        <section id="closing" class="section-closing">
+          <div class="closing-photo-wrap reveal">
+            <img
+              id="closing-photo"
+              src="assets/images/hero-cover.png"
+              alt="Foto Penutup Mempelai"
+              loading="lazy"
+            />
+            <div class="closing-scrim" aria-hidden="true"></div>
+            <div class="closing-overlay-text">
+              <h2 class="closing-couple script-font" id="closing-couple-title">
+                Ebbar &amp; Hida
+              </h2>
+              <p class="closing-thanks" id="closing-thanks-title">Terima Kasih</p>
+            </div>
+          </div>
+
+          <footer class="invitation-footer">
+            <p class="footer-subtitle" id="closing-subtitle"></p>
+            <p class="footer-credit" id="closing-credit"></p>
+            <div class="footer-tools">
+              <a href="generator.html" class="footer-generator-link">
+                Kelola Link Tamu
+              </a>
+              <a href="admin.html" class="footer-generator-link">
+                Admin Undangan
+              </a>
+            </div>
+          </footer>
+        </section>
+
+      </main>
+
+      <!-- =========================================================
+           FLOATING BOTTOM PILL NAVIGATION
+           ========================================================= -->
+      <nav
+        id="bottom-nav"
+        class="bottom-nav"
+        aria-label="Navigasi cepat undangan"
+        hidden
+      >
+        <div class="autoscroll-tooltip" id="autoscroll-tooltip" hidden>
+          Auto Scroll Active
+        </div>
+
+        <div class="bottom-nav-pill">
+          <button
+            type="button"
+            class="nav-icon-btn"
+            data-target="home"
+            aria-label="Ke Bagian Atas / Beranda"
+            title="Beranda"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="nav-icon-btn"
+            data-target="ucapan"
+            aria-label="Ke Ucapan dan Kehadiran"
+            title="Ucapan &amp; RSVP"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="nav-icon-btn"
+            data-target="galeri"
+            aria-label="Ke Galeri Foto"
+            title="Galeri"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="nav-icon-btn"
+            data-target="acara"
+            aria-label="Ke Detail Lokasi dan Peta"
+            title="Lokasi Acara"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-qrcode"
+            class="nav-icon-btn"
+            aria-label="Buka QR Code Buku Tamu"
+            title="QR Buku Tamu"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v2h2v-2zm-2 2h-2v2h2v-2zm2 2h-2v2h2v-2zm2-4h-2v2h2v-2zm0 4h-2v2h2v-2zm-4 2h-2v2h2v-2zm4 0h-2v2h2v-2z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-autoscroll"
+            class="nav-icon-btn"
+            aria-label="Aktifkan atau hentikan Auto Scroll"
+            aria-pressed="false"
+            title="Auto Scroll"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11 4v10.17l-3.59-3.58L6 12l6 6 6-6-1.41-1.41L13 14.17V4h-2z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-music"
+            class="nav-icon-btn"
+            aria-label="Putar atau jeda musik latar"
+            aria-pressed="false"
+            title="Musik Latar"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NATIVE DIALOG MODALS
+       ========================================================= -->
+  <dialog id="qr-dialog" class="modal-dialog" aria-labelledby="qr-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="qr-dialog-title">QR Code Buku Tamu</h3>
+        <button type="button" class="modal-close-x" data-close-dialog="qr-dialog" aria-label="Tutup">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body modal-body--center">
+        <p class="qr-guest-label">
+          Tamu Undangan: <strong id="qr-guest-name">Tamu Undangan</strong>
+        </p>
+        <div class="qr-canvas-frame">
+          <canvas id="guest-qr-canvas" aria-label="QR Code Tamu"></canvas>
+        </div>
+        <p class="qr-helper-text">
+          Tunjukkan QR Code ini saat check-in di meja penerima tamu.
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="download-qr-btn" class="btn-modal-primary">
+          Download QR
+        </button>
+        <button type="button" class="btn-modal-secondary" data-close-dialog="qr-dialog">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="gift-dialog" class="modal-dialog" aria-labelledby="gift-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="gift-dialog-title">Kirim Kado Fisik</h3>
+        <button type="button" class="modal-close-x" data-close-dialog="gift-dialog" aria-label="Tutup">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="gift-address-box">
+          <p class="gift-box-label">Penerima</p>
+          <p class="gift-box-value" id="gift-recipient"></p>
+          <p class="gift-box-label">Alamat Pengiriman</p>
+          <p class="gift-box-value" id="gift-address"></p>
+          <button type="button" id="copy-address-btn" class="btn-copy-inline">
+            Salin Alamat
+          </button>
+        </div>
+        <div class="gift-wishlist-box">
+          <p class="gift-box-label">Referensi Kado (Opsional)</p>
+          <ul id="gift-wishlist" class="gift-wishlist"></ul>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-secondary" data-close-dialog="gift-dialog">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="modal-dialog modal-dialog--lightbox" aria-label="Pratinjau Foto Galeri">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" data-close-dialog="lightbox-dialog" aria-label="Tutup galeri">
+        &times;
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Foto sebelumnya">
+          &larr; Sebelumnya
+        </button>
+        <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Foto berikutnya">
+          Berikutnya &rarr;
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
