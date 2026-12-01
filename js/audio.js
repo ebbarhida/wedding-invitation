@@ -33,9 +33,10 @@ export class WeddingAudioPlayer {
 
     if (this.musicUrl) {
       if (!this.audioEl) {
-        this.audioEl = new Audio(this.musicUrl);
+        this.audioEl = new Audio(encodeURI(this.musicUrl));
         this.audioEl.loop = true;
-        this.audioEl.volume = 0.65;
+        this.audioEl.preload = "auto";
+        this.audioEl.volume = 0.7;
       }
       try {
         await this.audioEl.play();

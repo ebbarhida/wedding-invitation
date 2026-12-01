@@ -162,7 +162,7 @@
                 <div class="portrait-offset-bg" aria-hidden="true"></div>
                 <img
                   id="groom-photo"
-                  src="assets/images/groom-portrait.jpg"
+                  src="assets/images/lakian.jpeg"
                   alt="Foto Mempelai Pria"
                   loading="lazy"
                 />
@@ -211,7 +211,7 @@
                 <div class="portrait-offset-bg" aria-hidden="true"></div>
                 <img
                   id="bride-photo"
-                  src="assets/images/bride-portrait.jpg"
+                  src="assets/images/binian.png"
                   alt="Foto Mempelai Wanita"
                   loading="lazy"
                 />
@@ -278,7 +278,7 @@
               <div class="overlap-photo-back">
                 <img
                   id="save-photo-back"
-                  src="assets/images/couple-outdoor.jpg"
+                  src="assets/images/badua2.png"
                   alt="Momen Pasangan"
                   loading="lazy"
                 />
@@ -286,7 +286,7 @@
               <div class="overlap-photo-front">
                 <img
                   id="save-photo-front"
-                  src="assets/images/hero-cover.png"
+                  src="assets/images/badua1.png"
                   alt="Potret Pasangan"
                   loading="lazy"
                 />
@@ -328,27 +328,7 @@
           </div>
         </section>
 
-        <!-- 6. OUR STORY (SAND CREAM) -->
-        <section id="story" class="section-story">
-          <div class="section-inner">
-            <header class="story-header reveal">
-              <p class="story-title-main">Sebuah Kisah</p>
-              <h2 class="story-title-script script-font">Our Story</h2>
-            </header>
-
-            <div id="story-cards" class="story-cards"></div>
-          </div>
-        </section>
-
-        <!-- 7. SUSUNAN ACARA / RUNDOWN (SAND CREAM) -->
-        <section id="rundown" class="section-rundown">
-          <div class="section-inner">
-            <h2 class="rundown-heading reveal">Susunan Acara</h2>
-            <div id="rundown-timeline" class="timeline-wrap"></div>
-          </div>
-        </section>
-
-        <!-- 8. TITIP HADIAH (WARM BRONZE) -->
+        <!-- 6. TITIP HADIAH (WARM BRONZE) -->
         <section id="hadiah" class="section-gifts">
           <div class="section-inner">
             <header class="gifts-header reveal">
@@ -368,50 +348,6 @@
 
             <div id="accounts-container" class="accounts-container">
               <div id="bank-cards-list" class="bank-cards-list"></div>
-            </div>
-
-            <div class="physical-gift-box reveal">
-              <div class="gift-icon-wrap" aria-hidden="true">
-                <svg
-                  width="36"
-                  height="36"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="20 12 20 22 4 22 4 12" />
-                  <rect x="2" y="7" width="20" height="5" />
-                  <line x1="12" y1="22" x2="12" y2="7" />
-                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-                </svg>
-              </div>
-              <p class="physical-gift-prompt">
-                Klik tombol di bawah untuk informasi titip kado fisik ke acara:
-              </p>
-              <button
-                type="button"
-                id="open-physical-gift-btn"
-                class="btn-physical-gift"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 12 20 22 4 22 4 12" />
-                  <rect x="2" y="7" width="20" height="5" />
-                  <line x1="12" y1="22" x2="12" y2="7" />
-                </svg>
-                <span>Pilih Kado Fisik</span>
-              </button>
             </div>
 
             <p class="gifts-protocol-notice reveal" id="gifts-protocol-notice"></p>
@@ -528,7 +464,56 @@
               <p class="video-caption" id="video-caption"></p>
             </div>
 
-            <div id="gallery-grid" class="gallery-grid reveal"></div>
+            <div
+              id="gallery-carousel"
+              class="gallery-carousel reveal"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Galeri Foto Mempelai"
+            >
+              <div class="gallery-stage">
+                <div id="gallery-slides" class="gallery-slides"></div>
+
+                <button
+                  type="button"
+                  id="gallery-prev-btn"
+                  class="gallery-arrow gallery-arrow--prev"
+                  aria-label="Foto sebelumnya"
+                >
+                  &#8249;
+                </button>
+                <button
+                  type="button"
+                  id="gallery-next-btn"
+                  class="gallery-arrow gallery-arrow--next"
+                  aria-label="Foto berikutnya"
+                >
+                  &#8250;
+                </button>
+
+                <div class="gallery-overlay-bar">
+                  <p id="gallery-active-caption" class="gallery-active-caption"></p>
+                  <div class="gallery-overlay-meta">
+                    <span id="gallery-counter" class="gallery-counter">1 / 6</span>
+                    <button
+                      type="button"
+                      id="gallery-play-toggle"
+                      class="gallery-play-btn"
+                      aria-pressed="true"
+                      aria-label="Jeda atau lanjutkan slide otomatis"
+                    >
+                      Jeda
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="gallery-thumbs"
+                class="gallery-thumbs"
+                aria-label="Pilih foto galeri"
+              ></div>
+            </div>
           </div>
         </section>
 
@@ -698,37 +683,6 @@
           Download QR
         </button>
         <button type="button" class="btn-modal-secondary" data-close-dialog="qr-dialog">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="gift-dialog" class="modal-dialog" aria-labelledby="gift-dialog-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="gift-dialog-title">Kirim Kado Fisik</h3>
-        <button type="button" class="modal-close-x" data-close-dialog="gift-dialog" aria-label="Tutup">
-          &times;
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="gift-address-box">
-          <p class="gift-box-label">Penerima</p>
-          <p class="gift-box-value" id="gift-recipient"></p>
-          <p class="gift-box-label">Alamat Pengiriman</p>
-          <p class="gift-box-value" id="gift-address"></p>
-          <button type="button" id="copy-address-btn" class="btn-copy-inline">
-            Salin Alamat
-          </button>
-        </div>
-        <div class="gift-wishlist-box">
-          <p class="gift-box-label">Referensi Kado (Opsional)</p>
-          <ul id="gift-wishlist" class="gift-wishlist"></ul>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-modal-secondary" data-close-dialog="gift-dialog">
           Tutup
         </button>
       </div>

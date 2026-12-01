@@ -13,6 +13,9 @@ const $ = (id) => document.getElementById(id);
 let activeWishes = [];
 let activeFilter = "all";
 let lightboxIndex = 0;
+let galleryIndex = 0;
+let galleryTimer = null;
+let galleryAutoPlaying = true;
 let toastTimer = null;
 let autoScrollRaf = null;
 let autoScrollActive = false;
@@ -109,36 +112,6 @@ function createSvgElement(viewBox, pathsMarkup, className = "") {
   return svg;
 }
 
-function getRundownIconSvg(iconName) {
-  switch (iconName) {
-    case "rings":
-      return createSvgElement(
-        "0 0 24 24",
-        '<circle cx="9" cy="13" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="13" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 5l1.2 1.8L12 8.5l-1.2-1.7L12 5z" fill="currentColor"/>',
-        "timeline-icon"
-      );
-    case "music":
-      return createSvgElement(
-        "0 0 24 24",
-        '<path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-        "timeline-icon"
-      );
-    case "cheers":
-      return createSvgElement(
-        "0 0 24 24",
-        '<path d="M8 21h8M12 15v6M6 3h12l-1.5 7a4.5 4.5 0 0 1-9 0L6 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-        "timeline-icon"
-      );
-    case "welcome":
-    default:
-      return createSvgElement(
-        "0 0 24 24",
-        '<path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-        "timeline-icon"
-      );
-  }
-}
-
 /* ==========================================================================
    RENDER STATIC & DYNAMIC TEMPLATE SECTIONS
    ========================================================================== */
@@ -204,8 +177,13 @@ function populateInvitationContent(guestCtx) {
   $("groom-fullname").textContent = groom.fullName;
   $("groom-parents").textContent = groom.parents;
   $("groom-address").textContent = groom.address;
-  $("groom-ig-handle").textContent = `@${groom.instagramHandle}`;
-  $("groom-ig-link").href = groom.instagramUrl;
+  if (groom.instagramHandle && groom.instagramUrl) {
+    $("groom-ig-handle").textContent = `@${groom.instagramHandle}`;
+    $("groom-ig-link").href = groom.instagramUrl;
+    $("groom-ig-link").hidden = false;
+  } else {
+    $("groom-ig-link").hidden = true;
+  }
 
   $("bride-role-label").textContent = bride.roleLabel;
   $("bride-photo").src = bride.photo;
@@ -213,8 +191,13 @@ function populateInvitationContent(guestCtx) {
   $("bride-fullname").textContent = bride.fullName;
   $("bride-parents").textContent = bride.parents;
   $("bride-address").textContent = bride.address;
-  $("bride-ig-handle").textContent = `@${bride.instagramHandle}`;
-  $("bride-ig-link").href = bride.instagramUrl;
+  if (bride.instagramHandle && bride.instagramUrl) {
+    $("bride-ig-handle").textContent = `@${bride.instagramHandle}`;
+    $("bride-ig-link").href = bride.instagramUrl;
+    $("bride-ig-link").hidden = false;
+  } else {
+    $("bride-ig-link").hidden = true;
+  }
 
   // Save The Date & Ayat
   $("quote-heading-top").textContent = cfg.quote.headingTop;
@@ -232,16 +215,11 @@ function populateInvitationContent(guestCtx) {
   $("map-direct-link").href = cfg.events.primaryMapUrl;
   $("event-map-iframe").src = cfg.events.mapEmbedUrl;
 
-  // Stories & Rundown
-  renderStories();
-  renderRundown();
-
   // Gifts
   $("gifts-intro").textContent = cfg.gifts.intro;
   $("gifts-toggle-note").textContent = cfg.gifts.toggleNote;
   $("gifts-protocol-notice").textContent = cfg.gifts.protocolNotice;
   renderBankCards();
-  renderPhysicalGiftModal();
 
   // RSVP & Guestbook
   $("rsvp-heading").textContent = cfg.rsvp.heading;
@@ -278,11 +256,13 @@ function renderEvents() {
 
     const actions = createEl("div", "event-actions");
 
-    const mapLink = createEl("a", "event-map-link", "Maps Lokasi Acara");
-    mapLink.href = ev.mapsUrl;
-    mapLink.target = "_blank";
-    mapLink.rel = "noopener noreferrer";
-    actions.appendChild(mapLink);
+    if (ev.mapsUrl) {
+      const mapLink = createEl("a", "event-map-link", "Maps Lokasi Acara");
+      mapLink.href = ev.mapsUrl;
+      mapLink.target = "_blank";
+      mapLink.rel = "noopener noreferrer";
+      actions.appendChild(mapLink);
+    }
 
     const calUrl = buildGoogleCalendarUrl(ev);
     if (calUrl) {
@@ -293,77 +273,10 @@ function renderEvents() {
       actions.appendChild(calLink);
     }
 
-    block.appendChild(actions);
+    if (actions.childElementCount > 0) {
+      block.appendChild(actions);
+    }
     container.appendChild(block);
-  });
-}
-
-function renderStories() {
-  const container = $("story-cards");
-  container.textContent = "";
-
-  INVITATION_CONFIG.stories.forEach((story) => {
-    const card = createEl("article", "story-card reveal");
-
-    const media = createEl("div", "story-card-media");
-    const img = createEl("img");
-    img.src = story.image;
-    img.alt = story.title;
-    img.loading = "lazy";
-    media.appendChild(img);
-    if (story.year) {
-      media.appendChild(createEl("span", "story-year-badge", story.year));
-    }
-
-    card.appendChild(media);
-    card.appendChild(createEl("h3", "story-card-title", story.title));
-    card.appendChild(createEl("p", "story-card-text", story.text));
-    container.appendChild(card);
-  });
-}
-
-function renderRundown() {
-  const container = $("rundown-timeline");
-  container.textContent = "";
-
-  INVITATION_CONFIG.rundown.forEach((item, index) => {
-    const row = createEl("div", "timeline-row reveal");
-    const isEven = index % 2 === 0;
-
-    const infoCol = createEl(
-      "div",
-      isEven ? "timeline-col--left" : "timeline-col--right"
-    );
-    infoCol.appendChild(createEl("h3", "timeline-event-title", item.title));
-    infoCol.appendChild(createEl("p", "timeline-event-desc", item.description));
-
-    const timeCol = createEl(
-      "div",
-      isEven ? "timeline-col--right" : "timeline-col--left"
-    );
-    const timeBox = createEl("div", "timeline-time-box");
-    const timeLabel = createEl("span", "timeline-time-label", item.time);
-    const iconSvg = getRundownIconSvg(item.icon);
-
-    if (isEven) {
-      timeBox.appendChild(timeLabel);
-      timeBox.appendChild(iconSvg);
-    } else {
-      timeBox.appendChild(iconSvg);
-      timeBox.appendChild(timeLabel);
-    }
-    timeCol.appendChild(timeBox);
-
-    if (isEven) {
-      row.appendChild(infoCol);
-      row.appendChild(timeCol);
-    } else {
-      row.appendChild(timeCol);
-      row.appendChild(infoCol);
-    }
-
-    row.appendChild(createEl("span", "timeline-dot"));
-    container.appendChild(row);
   });
 }
 
@@ -418,18 +331,6 @@ function renderBankCards() {
   });
 }
 
-function renderPhysicalGiftModal() {
-  const gift = INVITATION_CONFIG.gifts.physicalGift;
-  $("gift-recipient").textContent = gift.recipient;
-  $("gift-address").textContent = gift.address;
-
-  const list = $("gift-wishlist");
-  list.textContent = "";
-  gift.wishlist.forEach((item) => {
-    list.appendChild(createEl("li", "", item));
-  });
-}
-
 function renderCustomRsvpFields() {
   const container = $("rsvp-custom-fields");
   container.textContent = "";
@@ -465,61 +366,185 @@ function renderCustomRsvpFields() {
 }
 
 function renderVideo() {
+  const videoCard = $("video-card");
   const container = $("video-embed-container");
   container.textContent = "";
-  $("video-caption").textContent = INVITATION_CONFIG.media.videoCaption;
 
   const embedUrl = (INVITATION_CONFIG.media.youtubeEmbedUrl || "").trim();
-  if (embedUrl) {
-    const iframe = createEl("iframe");
-    iframe.src = embedUrl;
-    iframe.title = INVITATION_CONFIG.media.videoCaption;
-    iframe.loading = "lazy";
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    container.appendChild(iframe);
+  if (!embedUrl) {
+    if (videoCard) videoCard.hidden = true;
     return;
   }
 
-  const placeholder = createEl("div", "video-placeholder");
-  placeholder.style.backgroundImage = `url('${INVITATION_CONFIG.media.saveDatePhotoBack}')`;
-  const inner = createEl("div", "video-placeholder-inner");
-  const playCircle = createEl("div", "video-play-circle");
-  playCircle.appendChild(
-    createSvgElement(
-      "0 0 24 24",
-      '<polygon points="8,5 19,12 8,19" fill="currentColor"/>'
-    )
-  );
-  inner.appendChild(playCircle);
-  inner.appendChild(
-    createEl(
-      "p",
-      "",
-      "Tambahkan link embed YouTube di js/config.js untuk menampilkan video prewedding."
-    )
-  );
-  placeholder.appendChild(inner);
-  container.appendChild(placeholder);
+  if (videoCard) videoCard.hidden = false;
+  $("video-caption").textContent = INVITATION_CONFIG.media.videoCaption;
+
+  const iframe = createEl("iframe");
+  iframe.src = embedUrl;
+  iframe.title = INVITATION_CONFIG.media.videoCaption;
+  iframe.loading = "lazy";
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  iframe.allowFullscreen = true;
+  container.appendChild(iframe);
 }
 
 function renderGallery() {
-  const grid = $("gallery-grid");
-  grid.textContent = "";
+  const slidesEl = $("gallery-slides");
+  const thumbsEl = $("gallery-thumbs");
+  const captionEl = $("gallery-active-caption");
+  const counterEl = $("gallery-counter");
+  const playBtn = $("gallery-play-toggle");
+  const stageEl = document.querySelector(".gallery-stage");
+  const items = INVITATION_CONFIG.gallery;
 
-  INVITATION_CONFIG.gallery.forEach((item, index) => {
-    const btn = createEl("button", "gallery-tile");
-    btn.type = "button";
-    btn.setAttribute("aria-label", `Perbesar foto: ${item.caption}`);
-    const img = createEl("img");
-    img.src = item.src;
-    img.alt = item.caption;
-    img.loading = "lazy";
-    btn.appendChild(img);
-    btn.addEventListener("click", () => openLightbox(index));
-    grid.appendChild(btn);
+  if (!slidesEl || !thumbsEl) return;
+  slidesEl.textContent = "";
+  thumbsEl.textContent = "";
+
+  if (!items.length) {
+    const section = $("galeri");
+    if (section) section.hidden = true;
+    return;
+  }
+
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  galleryAutoPlaying = !prefersReduced;
+
+  items.forEach((item, index) => {
+    const slideBtn = createEl(
+      "button",
+      `gallery-slide${index === 0 ? " is-active" : ""}`
+    );
+    slideBtn.type = "button";
+    slideBtn.setAttribute("aria-label", `Perbesar foto: ${item.caption}`);
+    const slideImg = createEl("img");
+    slideImg.src = item.src;
+    slideImg.alt = item.caption;
+    slideImg.loading = index < 2 ? "eager" : "lazy";
+    slideBtn.appendChild(slideImg);
+    slideBtn.addEventListener("click", () => openLightbox(index));
+    slidesEl.appendChild(slideBtn);
+
+    const thumbBtn = createEl(
+      "button",
+      `gallery-thumb${index === 0 ? " is-active" : ""}`
+    );
+    thumbBtn.type = "button";
+    thumbBtn.setAttribute("aria-label", `Tampilkan foto ${index + 1}: ${item.caption}`);
+    const thumbImg = createEl("img");
+    thumbImg.src = item.src;
+    thumbImg.alt = "";
+    thumbImg.loading = "lazy";
+    thumbBtn.appendChild(thumbImg);
+    thumbBtn.addEventListener("click", () => {
+      goToSlide(index);
+      restartAutoSlide();
+    });
+    thumbsEl.appendChild(thumbBtn);
   });
+
+  const goToSlide = (targetIdx) => {
+    galleryIndex = (targetIdx + items.length) % items.length;
+    const slideNodes = slidesEl.querySelectorAll(".gallery-slide");
+    const thumbNodes = thumbsEl.querySelectorAll(".gallery-thumb");
+
+    slideNodes.forEach((node, i) =>
+      node.classList.toggle("is-active", i === galleryIndex)
+    );
+    thumbNodes.forEach((node, i) => {
+      const isCurrent = i === galleryIndex;
+      node.classList.toggle("is-active", isCurrent);
+      node.setAttribute("aria-current", isCurrent ? "true" : "false");
+    });
+
+    const activeThumb = thumbNodes[galleryIndex];
+    if (activeThumb) {
+      const targetLeft =
+        activeThumb.offsetLeft -
+        thumbsEl.clientWidth / 2 +
+        activeThumb.clientWidth / 2;
+      thumbsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+
+    captionEl.textContent = items[galleryIndex].caption;
+    counterEl.textContent = `${galleryIndex + 1} / ${items.length}`;
+  };
+
+  const stopAutoSlide = () => {
+    if (galleryTimer) {
+      clearInterval(galleryTimer);
+      galleryTimer = null;
+    }
+  };
+
+  const startAutoSlide = () => {
+    stopAutoSlide();
+    if (!galleryAutoPlaying || items.length < 2) return;
+    galleryTimer = setInterval(() => {
+      if ($("lightbox-dialog")?.open) return;
+      goToSlide(galleryIndex + 1);
+    }, 3600);
+  };
+
+  const restartAutoSlide = () => {
+    if (galleryAutoPlaying) startAutoSlide();
+  };
+
+  const syncPlayButton = () => {
+    if (!playBtn) return;
+    playBtn.textContent = galleryAutoPlaying ? "Jeda" : "Putar";
+    playBtn.setAttribute("aria-pressed", String(galleryAutoPlaying));
+  };
+
+  $("gallery-prev-btn")?.addEventListener("click", () => {
+    goToSlide(galleryIndex - 1);
+    restartAutoSlide();
+  });
+
+  $("gallery-next-btn")?.addEventListener("click", () => {
+    goToSlide(galleryIndex + 1);
+    restartAutoSlide();
+  });
+
+  playBtn?.addEventListener("click", () => {
+    galleryAutoPlaying = !galleryAutoPlaying;
+    syncPlayButton();
+    if (galleryAutoPlaying) {
+      startAutoSlide();
+    } else {
+      stopAutoSlide();
+    }
+  });
+
+  if (stageEl) {
+    let touchStartX = 0;
+    stageEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+    stageEl.addEventListener(
+      "touchend",
+      (e) => {
+        const touchEndX = e.changedTouches[0]?.clientX || 0;
+        const dx = touchEndX - touchStartX;
+        if (Math.abs(dx) > 36) {
+          goToSlide(dx < 0 ? galleryIndex + 1 : galleryIndex - 1);
+          restartAutoSlide();
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  goToSlide(0);
+  syncPlayButton();
+  startAutoSlide();
 }
 
 /* ==========================================================================
@@ -798,16 +823,6 @@ function setupControls(guestCtx) {
     toggleBtn.textContent = isHidden
       ? "Sembunyikan Daftar Rekening"
       : "Tampilkan Daftar Rekening";
-  });
-
-  // Physical gift modal
-  $("open-physical-gift-btn").addEventListener("click", () => {
-    $("gift-dialog").showModal();
-  });
-
-  $("copy-address-btn").addEventListener("click", async () => {
-    const ok = await copyText(INVITATION_CONFIG.gifts.physicalGift.address);
-    if (ok) showToast("Alamat pengiriman berhasil disalin");
   });
 
   // Close dialogs via button or backdrop click
