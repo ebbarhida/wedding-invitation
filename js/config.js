@@ -43,7 +43,7 @@ export const INVITATION_CONFIG = {
       roleLabel: "The Bride",
       nickname: "Hida",
       fullName: "MIFTAHUL HIDA, A.Md, MB",
-      parents: "Putri pertama dari Bapak Fauzi Rahman & Ibu Hertna",
+      parents: "Putri pertama dari Bapak Fauzi Rahman & Ibu Hertina",
       address: "Pangkalan Sari",
       instagramHandle: "",
       instagramUrl: "",
